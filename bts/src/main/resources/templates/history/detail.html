@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${history.title} + ' - BTS History'">History Details</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="/" class="logo">BTS</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/songs">Songs</a></li>
+                <li><a href="/videos">Videos</a></li>
+                <li><a href="/concerts">Concerts</a></li>
+                <li><a href="/images">Gallery</a></li>
+                <li><a href="/history" class="active">History</a></li>
+                <li><a href="/news">News</a></li>
+                <li><a href="/awards">Awards</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- History Detail -->
+    <section class="detail-section" th:if="${history == null}">
+        <div class="container">
+            <div class="detail-content">
+                <div class="detail-image" th:if="${history.imageUrl}">
+                    <img th:src="${history.imageUrl}" alt="History Image" class="detail-img">
+                </div>
+                <div class="detail-info">
+                    <h1 th:text="${history.title}">Title</h1>
+                    <p class="year" th:text="'Year: ' + ${history.year}">Year</p>
+                    <p class="date" th:text="'Date: ' + ${history.eventDate}">Event Date</p>
+                    
+                    <div class="description">
+                        <p th:text="${history.description}">Description</p>
+                    </div>
+
+                    <a href="/history" class="btn btn-secondary">Back to History</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="not-found" th:if="${history == null}">
+        <div class="container">
+            <h1>History Not Found</h1>
+            <p>The history entry you're looking for doesn't exist.</p>
+            <a href="/history" class="btn btn-primary">Back to History</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 BTS Website. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://twitter.com/BTS_twt" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/bts.bighitofficial/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/c/BANGTANTV" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.tiktok.com/@bts_official_" target="_blank"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

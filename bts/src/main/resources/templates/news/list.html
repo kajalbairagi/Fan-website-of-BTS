@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS News</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="/" class="logo">BTS</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/songs">Songs</a></li>
+                <li><a href="/videos">Videos</a></li>
+                <li><a href="/concerts">Concerts</a></li>
+                <li><a href="/images">Gallery</a></li>
+                <li><a href="/history">History</a></li>
+                <li><a href="/news" class="active">News</a></li>
+                <li><a href="/awards">Awards</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>BTS News & Updates</h1>
+            <p>Latest news about BTS and its members</p>
+        </div>
+    </section>
+
+    <!-- News List -->
+    <section class="content-section">
+        <div class="container">
+            <div th:if="${not #lists.isEmpty(newsList)}">
+                <div class="news-list">
+                    <div class="news-card" th:each="news : ${newsList}">
+                        <div class="news-image">
+                            <img th:src="${news.imageUrl}" alt="News Image" class="news-img">
+                        </div>
+                        <div class="news-content">
+                            <h3 th:text="${news.title}">News Title</h3>
+                            <p class="date" th:text="${news.date}">Date</p>
+                            <p class="summary" th:text="${news.summary}">Summary</p>
+                            <p class="source" th:text="'Source: ' + ${news.source}">Source</p>
+                            <a th:href="@{/news/{id}(id=${news.id})}" class="btn btn-primary">Read Full Story</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div th:if="${#lists.isEmpty(newsList)}" class="empty-message">
+                <p>No news available yet. Check back soon!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 BTS Website. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://twitter.com/BTS_twt" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/bts.bighitofficial/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/c/BANGTANTV" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.tiktok.com/@bts_official_" target="_blank"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS Songs</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="/" class="logo">BTS</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/songs" class="active">Songs</a></li>
+                <li><a href="/videos">Videos</a></li>
+                <li><a href="/concerts">Concerts</a></li>
+                <li><a href="/images">Gallery</a></li>
+                <li><a href="/history">History</a></li>
+                <li><a href="/news">News</a></li>
+                <li><a href="/awards">Awards</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>BTS Songs Discography</h1>
+            <p>Explore all BTS hit songs and albums</p>
+        </div>
+    </section>
+
+    <!-- Songs List -->
+    <section class="content-section">
+        <div class="container">
+            <div th:if="${not #lists.isEmpty(songs)}">
+                <div class="songs-grid">
+                    <div class="song-card" th:each="song : ${songs}">
+                        <div class="song-image">
+                            <img th:src="${song.imageUrl}" alt="Album Cover" class="album-cover">
+                        </div>
+                        <div class="song-info">
+                            <h3 th:text="${song.title}">Song Title</h3>
+                            <p class="artist" th:text="${song.artist}">Artist</p>
+                            <p class="album" th:text="${song.album}">Album</p>
+                            <p class="year" th:text="'Released: ' + ${song.releaseYear}">Released Year</p>
+                            <p class="genre" th:text="'Genre: ' + ${song.genre}">Genre</p>
+                            <p class="duration" th:text="'Duration: ' + ${song.duration}">Duration</p>
+                            <a th:href="@{/songs/{id}(id=${song.id})}" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div th:if="${not #lists.isEmpty(songs)}" class="empty-message">
+                <p>No songs available yet. Check back soon!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 BTS Website. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://twitter.com/BTS_twt" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/bts.bighitofficial/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/c/BANGTANTV" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.tiktok.com/@bts_official_" target="_blank"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

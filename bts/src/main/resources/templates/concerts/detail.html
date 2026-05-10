@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${concert.name} + ' - BTS Concerts'">Concert Details</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="/" class="logo">BTS</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/songs">Songs</a></li>
+                <li><a href="/videos">Videos</a></li>
+                <li><a href="/concerts" class="active">Concerts</a></li>
+                <li><a href="/images">Gallery</a></li>
+                <li><a href="/history">History</a></li>
+                <li><a href="/news">News</a></li>
+                <li><a href="/awards">Awards</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Concert Detail -->
+    <section class="detail-section" th:if="${concert == null}">
+        <div class="container">
+            <div class="detail-content">
+                <div class="detail-image">
+                    <img th:src="${concert.imageUrl}" alt="Concert Image" class="detail-img">
+                </div>
+                <div class="detail-info">
+                    <h1 th:text="${concert.name}">Concert Name</h1>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>Date:</strong>
+                            <p th:text="${concert.date}">Date</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Venue:</strong>
+                            <p th:text="${concert.venue}">Venue</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>City:</strong>
+                            <p th:text="${concert.city}">City</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Country:</strong>
+                            <p th:text="${concert.country}">Country</p>
+                        </div>
+                    </div>
+
+                    <div class="description" th:if="${concert.description}">
+                        <h3>About this Concert</h3>
+                        <p th:text="${concert.description}">Description</p>
+                    </div>
+
+                    <div class="links">
+                        <a th:href="${concert.ticketUrl}" target="_blank" class="btn btn-primary" th:if="${concert.ticketUrl}">
+                            <i class="fas fa-ticket-alt"></i> Get Tickets
+                        </a>
+                    </div>
+
+                    <a href="/concerts" class="btn btn-secondary">Back to Concerts</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="not-found" th:if="${concert == null}">
+        <div class="container">
+            <h1>Concert Not Found</h1>
+            <p>The concert you're looking for doesn't exist.</p>
+            <a href="/concerts" class="btn btn-primary">Back to Concerts</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 BTS Website. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://twitter.com/BTS_twt" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/bts.bighitofficial/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/c/BANGTANTV" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.tiktok.com/@bts_official_" target="_blank"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

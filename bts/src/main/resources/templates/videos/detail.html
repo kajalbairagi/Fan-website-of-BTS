@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${video.title} + ' - BTS Videos'">Video Details</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="/" class="logo">BTS</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/songs">Songs</a></li>
+                <li><a href="/videos" class="active">Videos</a></li>
+                <li><a href="/concerts">Concerts</a></li>
+                <li><a href="/images">Gallery</a></li>
+                <li><a href="/history">History</a></li>
+                <li><a href="/news">News</a></li>
+                <li><a href="/awards">Awards</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Video Detail -->
+    <section class="detail-section" th:if="${video == null}">
+        <div class="container">
+            <div class="detail-content">
+                <div class="video-player">
+                    <img th:src="${video.thumbnailUrl}" alt="Video Thumbnail" class="detail-img">
+                    <a th:href="${video.youtubeUrl}" target="_blank" class="play-button-large">
+                        <i class="fas fa-play"></i>
+                    </a>
+                </div>
+                <div class="detail-info">
+                    <h1 th:text="${video.title}">Video Title</h1>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>Category:</strong>
+                            <p th:text="${video.category}">Category</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Release Date:</strong>
+                            <p th:text="${video.releaseDate}">Date</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Duration:</strong>
+                            <p th:text="${video.duration}">Duration</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Views:</strong>
+                            <p th:text="${video.views}">Views</p>
+                        </div>
+                    </div>
+
+                    <div class="description" th:if="${video.description}">
+                        <h3>Description</h3>
+                        <p th:text="${video.description}">Description</p>
+                    </div>
+
+                    <div class="links">
+                        <a th:href="${video.youtubeUrl}" target="_blank" class="btn btn-primary">
+                            <i class="fab fa-youtube"></i> Watch on YouTube
+                        </a>
+                    </div>
+
+                    <a href="/videos" class="btn btn-secondary">Back to Videos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="not-found" th:if="${video == null}">
+        <div class="container">
+            <h1>Video Not Found</h1>
+            <p>The video you're looking for doesn't exist.</p>
+            <a href="/videos" class="btn btn-primary">Back to Videos</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 BTS Website. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://twitter.com/BTS_twt" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/bts.bighitofficial/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/c/BANGTANTV" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.tiktok.com/@bts_official_" target="_blank"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

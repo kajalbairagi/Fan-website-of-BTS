@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS Website - Home</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="/" class="logo">BTS</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/songs">Songs</a></li>
+                <li><a href="/videos">Videos</a></li>
+                <li><a href="/concerts">Concerts</a></li>
+                <li><a href="/images">Gallery</a></li>
+                <li><a href="/history">History</a></li>
+                <li><a href="/news">News</a></li>
+                <li><a href="/awards">Awards</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to BTS Universe</h1>
+            <p>Explore the world of Bangtan Boys - Your Global Phenomenon</p>
+            <a href="#featured" class="btn btn-primary">Explore Now</a>
+        </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section id="featured" class="featured-section">
+        <div class="container">
+            <!-- Latest News -->
+            <div class="featured-box">
+                <h2>Latest News</h2>
+                <div class="news-grid" th:if="${not #lists.isEmpty(news)}">
+                    <div class="news-item" th:each="item : ${news.size() > 3 ? news.subList(0, 3) : news}">
+                        <img th:src="${item.imageUrl}" alt="News Image" class="news-img">
+                        <h3 th:text="${item.title}">News Title</h3>
+                        <p th:text="${item.date}">Date</p>
+                        <a th:href="@{/news/{id}(id=${item.id})}" class="btn btn-small">Read More</a>
+                    </div>
+                </div>
+                <div th:if="${#lists.isEmpty(news)}" class="empty-message">
+                    <p>No news available yet.</p>
+                </div>
+            </div>
+
+            <!-- Popular Videos -->
+            <div class="featured-box">
+                <h2>Popular Videos</h2>
+                <div class="videos-grid" th:if="${not #lists.isEmpty(videos)}">
+                    <div class="video-item" th:each="video : ${videos.subList(0, T(java.lang.Math).min(3, videos.size()))}">
+                        <img th:src="${video.thumbnailUrl}" alt="Video Thumbnail" class="video-thumb">
+                        <h3 th:text="${video.title}">Video Title</h3>
+                        <p class="category" th:text="${video.category}">Category</p>
+                        <a th:href="@{/videos/{id}(id=${video.id})}" class="btn btn-small">Watch</a>
+                    </div>
+                </div>
+                <div th:if="${#lists.isEmpty(videos)}" class="empty-message">
+                    <p>No videos available yet.</p>
+                </div>
+            </div>
+
+            <!-- Upcoming Concerts -->
+            <div class="featured-box">
+                <h2>Upcoming Concerts</h2>
+                <div class="concerts-grid" th:if="${concerts != null and !concerts.isEmpty()}">
+                    <div class="concert-item" th:each="concert : ${concerts.subList(0, T(java.lang.Math).min(3, concerts.size()))}">
+                        <img th:src="${concert.imageUrl}" alt="Concert Image" class="concert-img">
+                        <h3 th:text="${concert.name}">Concert Name</h3>
+                        <p th:text="${concert.date}">Date</p>
+                        <p th:text="${concert.location}">Location</p>
+                        <a th:href="@{/concerts/{id}(id=${concert.id})}" class="btn btn-small">Details</a>
+                    </div>
+                </div>
+                <div th:if="${concerts != null and !concerts.isEmpty()}" class="empty-message">
+                    <p>No concerts scheduled yet.</p>
+                </div>
+            </div>
+
+            <!-- Hit Songs -->
+            <div class="featured-box">
+                <h2>Hit Songs</h2>
+                <div class="songs-grid" th:if="${songs != null and !songs.isEmpty()}">
+                    <div class="song-item" th:each="song : ${songs.subList(0, T(java.lang.Math).min(4, songs.size()))}">
+                        <img th:src="${song.imageUrl}" alt="Album Cover" class="album-cover">
+                        <h3 th:text="${song.title}">Song Title</h3>
+                        <p th:text="${song.album}">Album</p>
+                        <p class="year" th:text="${song.releaseYear}">Year</p>
+                        <a th:href="@{/songs/{id}(id=${song.id})}" class="btn btn-small">Details</a>
+                    </div>
+                </div>
+                <div th:if="${songs == null or songs.isEmpty()}" class="empty-message">
+                    <p>No songs available yet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Browse All Sections -->
+    <section class="browse-section">
+        <div class="container">
+            <h2>Explore More</h2>
+            <div class="browse-grid">
+                <a href="/songs" class="browse-card">
+                    <i class="fas fa-music"></i>
+                    <h3>All Songs</h3>
+                    <p>Discover BTS discography</p>
+                </a>
+                <a href="/videos" class="browse-card">
+                    <i class="fas fa-video"></i>
+                    <h3>Videos</h3>
+                    <p>Watch official videos</p>
+                </a>
+                <a href="/concerts" class="browse-card">
+                    <i class="fas fa-microphone"></i>
+                    <h3>Concerts</h3>
+                    <p>Tour information</p>
+                </a>
+                <a href="/images" class="browse-card">
+                    <i class="fas fa-images"></i>
+                    <h3>Gallery</h3>
+                    <p>Photo collection</p>
+                </a>
+                <a href="/history" class="browse-card">
+                    <i class="fas fa-history"></i>
+                    <h3>History</h3>
+                    <p>BTS journey</p>
+                </a>
+                <a href="/awards" class="browse-card">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Awards</h3>
+                    <p>Achievements</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 BTS Website. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://twitter.com/BTS_twt" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/bts.bighitofficial/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/c/BANGTANTV" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.tiktok.com/@bts_official_" target="_blank"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>
